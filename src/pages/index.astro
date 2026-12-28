@@ -6,6 +6,7 @@ import enmaImage from '../assets/enma.png';
 import portrait from '../assets/portrait-square.jpg';
 import telehealthCover from '../assets/telehealth-startup-cover.png';
 import BaseHead from '../components/BaseHead.astro';
+import CharacterField from '../components/CharacterField.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
@@ -51,27 +52,30 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 					</div>
 				</div>
 
-				<aside class="profile-note" aria-label="About Rajesh" data-reveal>
-					<div class="profile-photo">
-						<Image
-							src={portrait}
-							alt="Rajesh Pandey, Lead Technical Engineer"
-							width={300}
-							height={300}
-							widths={[180, 300, 450]}
-							sizes="(max-width: 760px) 8rem, 13rem"
-							loading="eager"
-						/>
-						<span aria-hidden="true">that’s me</span>
-					</div>
-					<div class="profile-current">
-						<p>Currently</p>
-						<strong>Leading engineering across healthcare products at Allia.</strong>
-					</div>
-					<p class="profile-aside">
-						I like the work between “it works on my machine” and “patients depend on it.”
-					</p>
-				</aside>
+				<div class="profile-desk" data-reveal>
+					<CharacterField />
+					<aside class="profile-note" aria-label="About Rajesh">
+						<div class="profile-photo">
+							<Image
+								src={portrait}
+								alt="Rajesh Pandey, Lead Technical Engineer"
+								width={300}
+								height={300}
+								widths={[180, 300, 450]}
+								sizes="(max-width: 760px) 6.5rem, 10rem"
+								loading="eager"
+							/>
+							<span aria-hidden="true">that’s me</span>
+						</div>
+						<div class="profile-current">
+							<p>Currently</p>
+							<strong>Leading engineering across healthcare products at Allia.</strong>
+						</div>
+						<p class="profile-aside">
+							I like the work between “it works on my machine” and “patients depend on it.”
+						</p>
+					</aside>
+				</div>
 			</section>
 
 			<section class="shell proof-strip" aria-label="Career highlights" data-reveal>
@@ -119,7 +123,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 										width={960}
 										height={540}
 										widths={[520, 800, 1200]}
-										sizes="(max-width: 760px) 100vw, 44vw"
+										sizes="(max-width: 760px) 100vw, 22rem"
 									/>
 								</a>
 								<div class="work-copy">
@@ -188,7 +192,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 										width={960}
 										height={540}
 										widths={[520, 800, 1200]}
-										sizes="(max-width: 760px) 100vw, 34vw"
+										sizes="(max-width: 760px) 100vw, 22rem"
 									/>
 								</a>
 							</article>
@@ -328,7 +332,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 								alt="Enma with a copied token open, showing its payload, expiry, subject and scope"
 								width={1030}
 								widths={[520, 800, 1030, 1600]}
-								sizes="(max-width: 760px) 100vw, 60rem"
+								sizes="(max-width: 760px) 150vw, 55rem"
 							/>
 						</a>
 						<div class="enma-notes" data-reveal>
@@ -424,7 +428,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 													width={320}
 													height={180}
 													widths={[240, 320, 480]}
-													sizes="(max-width: 680px) 100vw, 10rem"
+													sizes="(max-width: 760px) 100vw, 11rem"
 												/>
 											)}
 											<div>

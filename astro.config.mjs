@@ -19,10 +19,37 @@ export default defineConfig({
     svelte(),
   ],
 
-  // Self-hosted, optimized fonts. Astro downloads, subsets, and serves these
-  // locally (no render-blocking request to fonts.googleapis.com) and emits the
-  // matching <Font> preload + @font-face via the BaseHead component.
+  // Token colours come from the --astro-code-* variables in global.css, so code
+  // blocks follow the light and dark themes.
+  markdown: {
+    shikiConfig: { theme: 'css-variables' },
+  },
+
+  // Self-hosted fonts. Maple Mono sets the interface, headings, and code;
+  // Atkinson sets article text. BaseHead emits the matching @font-face rules.
   fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Maple Mono',
+      cssVariable: '--font-maple',
+      fallbacks: ['monospace'],
+      options: {
+        variants: [
+          {
+            src: ['./src/assets/fonts/maple-mono-regular.woff2'],
+            weight: 400,
+            style: 'normal',
+            display: 'swap',
+          },
+          {
+            src: ['./src/assets/fonts/maple-mono-bold.woff2'],
+            weight: 700,
+            style: 'normal',
+            display: 'swap',
+          },
+        ],
+      },
+    },
     {
       provider: fontProviders.local(),
       name: 'Atkinson',
@@ -44,33 +71,6 @@ export default defineConfig({
           },
         ],
       },
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Manrope',
-      cssVariable: '--font-display',
-      weights: ['400', '500', '600', '700'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['sans-serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Newsreader',
-      cssVariable: '--font-newsreader',
-      weights: ['400', '500', '600'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'JetBrains Mono',
-      cssVariable: '--font-mono',
-      weights: ['400', '500'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['monospace'],
     },
   ],
 

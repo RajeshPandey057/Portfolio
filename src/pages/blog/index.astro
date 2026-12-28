@@ -71,7 +71,7 @@ const schema = blogIndexGraph(
 											width={1200}
 											height={675}
 											widths={[640, 960, 1200, 1600]}
-											sizes="(max-width: 900px) 100vw, 62vw"
+											sizes="(max-width: 760px) 100vw, 33rem"
 											loading="eager"
 										/>
 									</div>
@@ -103,8 +103,8 @@ const schema = blogIndexGraph(
 															alt={post.data.heroImageAlt ?? post.data.title}
 															width={480}
 															height={270}
-															widths={[320, 480]}
-															sizes="12rem"
+															widths={[320, 480, 800]}
+															sizes="(max-width: 760px) 100vw, 11rem"
 														/>
 													</div>
 												)}
