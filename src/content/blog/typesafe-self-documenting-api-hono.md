@@ -2,7 +2,7 @@
 title: 'A type-safe, self-documenting API with Hono'
 seoTitle: 'Type-safe, self-documenting REST API with Hono, Zod and OpenAPI'
 description: 'How I structure a Hono API so one route definition gives you request validation, TypeScript types and interactive docs, with structured logging, auth and error handling wired in once.'
-pubDate: 'Oct 14 2026'
+pubDate: 'Jan 13 2027'
 heroImage: '../../assets/hono-api-cover.png'
 heroImageAlt: 'One route definition feeding validation, types and API docs'
 tags: ['backend', 'typescript', 'hono', 'api-design']

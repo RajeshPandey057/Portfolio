@@ -2,7 +2,7 @@
 title: 'Reproduce a production bug locally: copy a slice of related rows with psql'
 seoTitle: 'Copy a slice of related PostgreSQL rows between databases with psql \copy'
 description: 'A simple, repeatable way to move a handful of related records between PostgreSQL databases using three plain scripts: export, restore and clean-up, with the ordering rules and the data-privacy cautions that matter.'
-pubDate: 'Nov 24 2026'
+pubDate: 'Feb 10 2027'
 heroImage: '../../assets/psql-slice-cover.png'
 heroImageAlt: 'A few related rows moving from one database to another through CSV files'
 tags: ['postgresql', 'debugging', 'data', 'backend']

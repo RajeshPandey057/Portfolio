@@ -2,7 +2,7 @@
 title: 'Expo app variants: dev, test and production on one phone with EAS'
 seoTitle: 'Expo app variants with EAS build profiles and app.config.ts'
 description: 'How to run separate dev, test and production builds of one Expo app side by side, using EAS build profiles and a dynamic app config that changes the bundle ID and app name per variant.'
-pubDate: 'Nov 11 2026'
+pubDate: 'Mar 10 2027'
 heroImage: '../../assets/expo-variants-cover.png'
 heroImageAlt: 'Three EAS build profiles mapping to separate app variants'
 tags: ['react-native', 'expo', 'eas', 'mobile']
