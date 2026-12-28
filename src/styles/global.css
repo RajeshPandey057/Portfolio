@@ -449,6 +449,9 @@ kbd {
 }
 
 .command-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
   margin-top: 0.5rem;
   border-top: 1px solid var(--line);
 }

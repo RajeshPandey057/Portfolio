@@ -25,7 +25,6 @@ const portraitSrc = resolve(root, 'src/assets/portrait.jpg');
 const GROUND = '#040404';
 const TEXT = '#feffff';
 const SOFT = '#c3c4c4';
-const DIM = '#969797';
 const LINE = '#242525';
 const GREEN = '#1fe05a';
 const BLUE = '#3d8bff';
@@ -91,17 +90,16 @@ const ogBg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   <rect x="${PORTRAIT.left - 18}" y="${PORTRAIT.top - 18}" width="${PORTRAIT.size + 36}" height="${PORTRAIT.size + 36}" rx="26" fill="${GROUND}" stroke="#333434"/>
 
   <g font-family="${MONO}">
-    <text x="60" y="112" font-size="20" fill="${GREEN}">❯ <tspan fill="${SOFT}">AVAILABLE FOR SELECT WORK</tspan></text>
+    <text x="60" y="140" font-size="22" fill="${GREEN}">❯ <tspan fill="${SOFT}">rajeshpandey.dev</tspan></text>
     <g font-weight="700" font-size="92" letter-spacing="-4" fill="${TEXT}">
-      <text x="56" y="232">Rajesh</text>
-      <text x="56" y="330">Pandey</text>
+      <text x="56" y="258">Rajesh</text>
+      <text x="56" y="356">Pandey</text>
     </g>
-    <text x="60" y="396" font-size="30" fill="${GREEN}">Lead Technical Engineer</text>
+    <text x="60" y="422" font-size="30" fill="${GREEN}">Lead Technical Engineer</text>
     <g font-size="21" fill="${SOFT}">
-      <text x="60" y="448">Cloud architecture, backend services, and the mobile</text>
-      <text x="60" y="480">apps behind healthcare platforms.</text>
+      <text x="60" y="474">Cloud architecture, backend services, and the mobile</text>
+      <text x="60" y="506">apps behind healthcare platforms.</text>
     </g>
-    <text x="60" y="558" font-size="20" fill="${DIM}">rajeshpandey.dev</text>
   </g>
 </svg>`;
 

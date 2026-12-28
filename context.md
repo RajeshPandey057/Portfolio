@@ -45,7 +45,7 @@
   - Status: current convention.
 - Decision: use optional interactions for personality without obstructing hiring information.
   - Rationale: developer portfolios benefit from memorable craft, but the primary path must remain fast, semantic, and accessible.
-  - Implementation: a keyboard-accessible command palette and a Konami-code debug mode. Both are progressively enhanced and honor reduced-motion styling.
+  - Implementation: a command palette driven by the arrow keys and Enter, and a Konami-code debug mode. Both are progressively enhanced and honor reduced-motion styling.
   - Status: implemented.
 - Decision: evolve the developer-portfolio system through orientation and motion rather than adding landing-page sections.
   - Rationale: the existing content hierarchy already communicates senior engineering evidence. The highest-value polish is helping readers keep their place and making existing interactions feel intentional.
@@ -112,7 +112,6 @@
 - Tag archive or search routes are intentionally deferred until the article library is large enough to justify them.
 - The existing posts can grow into deeper case studies with architecture diagrams, anonymized failure examples, reconciliation details, and primary-source references.
 - The README still contains the original Astro starter content and should be rewritten as project-specific documentation.
-- The letters shown beside command menu entries are labels only; pressing them does not run the entry.
 - Playwright is installed, but the repository has no test, type-check, or lint scripts and no tracked automated tests.
 
 ## Open Questions
