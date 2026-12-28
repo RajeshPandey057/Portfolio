@@ -1,3 +1,7 @@
+---
+import { ENMA_URL } from '../consts';
+---
+
 <dialog class="command-dialog" id="command-menu" aria-labelledby="command-title">
 	<form method="dialog" class="command-shell">
 		<div class="command-search">
@@ -20,6 +24,9 @@
 			</a>
 			<a href="/blog/" data-command-item data-keywords="blog writing articles notes">
 				<span><small>Navigate</small>Writing</span><kbd>N</kbd>
+			</a>
+			<a href={ENMA_URL} data-command-item data-keywords="enma clipboard manager mac app">
+				<span><small>Open</small>Enma</span><kbd>C</kbd>
 			</a>
 			<a href="/resume.pdf" target="_blank" rel="noopener" data-command-item data-keywords="cv resume pdf">
 				<span><small>Open</small>Résumé</span><kbd>R</kbd>

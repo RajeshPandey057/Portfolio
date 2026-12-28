@@ -9,6 +9,9 @@ export const SITE_DESCRIPTION =
 // Canonical production origin. Keep in sync with `site` in astro.config.mjs.
 export const SITE_URL = 'https://rajeshpandey.dev';
 
+// Product site for Enma, linked from the homepage, footer, command menu, and llms.txt.
+export const ENMA_URL = 'https://enma.rajeshpandey.dev/';
+
 // BCP-47 page language and Open Graph locale.
 export const SITE_LANG = 'en';
 export const SITE_LOCALE = 'en_US';

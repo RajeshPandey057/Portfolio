@@ -2522,6 +2522,38 @@ kbd {
   font: 500 0.66rem/1.2 var(--font-code);
 }
 
+.enma-shot {
+  display: block;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  transition: border-color var(--duration-base) ease;
+}
+
+.enma-shot:hover,
+.enma-shot:focus-visible {
+  border-color: var(--line-strong);
+}
+
+.enma-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.enma-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem 2.5rem;
+  margin: 1.75rem 0;
+  color: var(--text-soft);
+}
+
+.enma-notes p {
+  margin: 0;
+}
+
 .home-writing-list {
   margin-top: 2.5rem;
   border-top: 1px solid var(--line);

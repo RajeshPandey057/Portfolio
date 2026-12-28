@@ -61,7 +61,7 @@
 
 ## Current Tasks
 
-- None in progress.
+- The Enma section, footer link, and command menu entry are on the local `enma-section` branch. They link to `https://enma.rajeshpandey.dev/` (`ENMA_URL` in `src/consts.ts`), so merge only after that site is live.
 
 ## Completed Work
 
