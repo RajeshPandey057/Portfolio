@@ -73,6 +73,9 @@
 - Decision: show Brello first in selected work, and use its public App Store ratings in the highlights in place of Medsi consultations.
   - Rationale: it is the most recent large project, and anyone can check the number. Checked 2026-12-29: 5,621 US ratings at 4.6 stars, Google Play 4.6. Use only public store figures; internal analytics and migrated account counts need Allia's permission. Say "led the team that built it", because others wrote a large part of the code.
 
+- Decision: the public contact address is hello@rajeshpandey.dev (iCloud custom domain, mail records at Netlify DNS). Keep the MX, SPF and DKIM records when changing DNS.
+- `public/resume.pdf` is the public one-page résumé, built from the Typst source in the private career repository.
+
 ## Current Tasks
 
 - The Enma section, footer link, and command menu entry are published. The Enma site is not live, so the links go to the homepage section and it says "Coming soon". When `https://enma.rajeshpandey.dev/` is live: set `ENMA_URL` in `src/consts.ts` to it, pass it unchanged in `llms.txt.ts`, change the menu label back to "Open", and link the picture and the status line in `index.astro`.
@@ -80,7 +83,7 @@
 ## Completed Work
 
 - Reframed the homepage around Rajesh as an engineer: personal introduction, selected engineering work, ownership and decision evidence, experience, technical focus, side projects, writing, about, and contact.
-- Aligned career and project claims across the homepage, articles, discovery copy, and résumé: Medsi's side-project chronology and Founding Engineer title, five-plus years of professional shipping, the formal TCS Developer title, the billing migration boundary, integration count, and campus leadership scale.
+- Aligned career and project claims across the homepage, articles, discovery copy, and résumé: Medsi's side-project chronology and Founding Engineer title, six-plus years of professional shipping, the formal TCS Developer title, the billing migration boundary, integration count, and campus leadership scale.
 - Added OrderHive to side projects as a shipped SvelteKit/Firebase/DocuSign sales-operations platform and refreshed the résumé.
 - Added functional keyboard navigation through `Cmd/Ctrl+K`, command filtering, direct résumé/GitHub/contact actions, and a hidden debug-mode easter egg.
 - Replaced the nested desktop scroller, rotating title, count-up metrics, aurora, animated grid, glowing status dot, and spinning border treatment with normal document flow and restrained motion.
@@ -140,7 +143,7 @@
 ## Handoff Notes
 
 - Current objective: maintain and extend the personal developer portfolio and editorial engineering blog without diluting its developer-first character.
-- Current status: the terminal restyle is committed locally on `terminal-theme` and builds. Nothing from `enma-section` or `terminal-theme` has been pushed. Career claims are unchanged and align with `public/resume.pdf`.
+- Current status: the terminal look, the Enma section, page view counting and the Brello entry are live. `main` publishes through Netlify in under a minute. Career claims align with `public/resume.pdf`.
 - Blockers: approval of the new look, and `https://enma.rajeshpandey.dev/` going live.
 - Next steps:
   1. After approval and once the Enma site is live, merge and deploy through the existing hosting workflow.
