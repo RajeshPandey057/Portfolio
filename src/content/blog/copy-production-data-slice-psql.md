@@ -114,5 +114,3 @@ Often you can reproduce a bug with the financial and state columns alone, and yo
 ## Why I still like it
 
 Three text files, no extra tooling and no server access. You can read every line, review it with a colleague and run it again next month. For debugging, a boring and repeatable process beats a clever one.
-
-For a larger-scale version of the same care, read [Zero-downtime subscription migration: WooCommerce to Stripe](/blog/zero-downtime-billing-migrations/).

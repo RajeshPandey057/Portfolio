@@ -130,7 +130,7 @@ export function blogIndexGraph(
 				url: abs('/blog/', site),
 				name: `Engineering writing | ${SITE_TITLE}`,
 				description:
-					'Practical engineering notes from production: healthcare platforms, subscription migrations, cloud integrations, and technical leadership.',
+					'Practical engineering notes from production: healthcare platforms, mobile apps, integrations, and technical leadership.',
 				isPartOf: { '@id': websiteId(site) },
 				inLanguage: 'en',
 				author: { '@id': personId(site) },

@@ -192,5 +192,3 @@ Your platform can then stop sending traffic to an instance that cannot reach its
 - Write the contract first. The `routes.ts` file is where API design conversations should happen.
 
 If a wrong response shape can compile, it will eventually ship. Make the types and the docs come from the same definition, and a whole class of mismatches stops being possible.
-
-For the kind of system this runs, read [Zero-downtime subscription migration: WooCommerce to Stripe](/blog/zero-downtime-billing-migrations/).

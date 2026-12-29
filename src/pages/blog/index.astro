@@ -9,7 +9,7 @@ import { SITE_TITLE } from '../../consts';
 import { blogIndexGraph } from '../../lib/seo';
 
 const BLOG_DESCRIPTION =
-	'Practical engineering notes from production: healthcare platforms, subscription migrations, cloud integrations, and technical leadership.';
+	'Practical engineering notes from production: healthcare platforms, mobile apps, integrations, and technical leadership.';
 
 const posts = (await getCollection('blog', ({ data }) => data.draft !== true))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -48,7 +48,7 @@ const schema = blogIndexGraph(
 				<p>{BLOG_DESCRIPTION}</p>
 				<div class="blog-topics" aria-label="Topics covered">
 					<span class="topic-label">Healthcare engineering</span>
-					<span class="topic-label">Billing and migrations</span>
+					<span class="topic-label">Mobile apps</span>
 					<span class="topic-label">Cloud integrations</span>
 					<span class="topic-label">Engineering leadership</span>
 				</div>

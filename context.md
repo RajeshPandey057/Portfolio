@@ -3,14 +3,14 @@
 ## Project Overview
 
 - Personal portfolio and engineering blog for Rajesh Pandey.
-- Primary goals: communicate senior engineering hireability, document production experience, and make first-hand technical writing easy to discover and read.
+- Primary goals: document production engineering experience and make first-hand technical writing easy to discover and read.
 - Built with Astro 7, TypeScript, Svelte, Tailwind CSS, and Bun.
 - The canonical production origin is `https://rajeshpandey.dev`.
 - DNS and Netlify domain configuration are managed outside this repository.
 
 ## Architecture
 
-- `src/pages/index.astro` is the portfolio homepage and hiring funnel.
+- `src/pages/index.astro` is the portfolio homepage.
 - `src/pages/blog/index.astro` is the editorial blog index.
 - `src/pages/blog/[...slug].astro` renders published content entries and selects related posts.
 - `src/layouts/BlogPost.astro` owns article metadata, responsive hero media, takeaways, table of contents, author context, and related reading.
@@ -33,7 +33,7 @@
   - Rationale: protects existing links and search continuity during the redesign.
   - Status: implemented.
 - Decision: lead the homepage with outcomes rather than a long résumé-style inventory.
-  - Rationale: hiring managers need positioning, evidence, and contact paths in the first scan.
+  - Rationale: visitors need positioning, evidence, and contact paths in the first scan.
   - Status: implemented.
 - Decision: use article-specific editorial illustrations and responsive derivatives.
   - Rationale: improves visual discovery, social previews, and representative Article structured data.
@@ -44,7 +44,7 @@
 - Decision: keep `llms.txt` as supplemental discovery content rather than treating it as a ranking mechanism.
   - Rationale: search and generative discovery still depend primarily on crawlability, original content, structure, internal links, and authority.
   - Status: current convention.
-- Decision: use optional interactions for personality without obstructing hiring information.
+- Decision: use optional interactions for personality without obstructing the main information.
   - Rationale: developer portfolios benefit from memorable craft, but the primary path must remain fast, semantic, and accessible.
   - Implementation: a command palette driven by the arrow keys and Enter, and a Konami-code debug mode. Both are progressively enhanced and honor reduced-motion styling.
   - Status: implemented.
@@ -71,9 +71,10 @@
 - Decision: greet visitors as "Raj" and keep "Rajesh Pandey" in the kicker, page titles, structured data, résumé, and author box.
   - Rationale: Raj is the name used day to day; the full name is what people search for.
 - Decision: show Brello first in selected work, and use its public App Store ratings in the highlights in place of Medsi consultations.
-  - Rationale: it is the most recent large project, and anyone can check the number. Checked 2026-12-29: 5,621 US ratings at 4.6 stars, Google Play 4.6. Use only public store figures; internal analytics and migrated account counts need Allia's permission. Say "led the team that built it", because others wrote a large part of the code.
+  - Rationale: it is the most recent large project, and anyone can check the number. Checked 2026-12-29: 5,621 US ratings at 4.6 stars, Google Play 4.6. Use only public store figures. Say "led the team that built it", because others wrote a large part of the code.
 
 - Decision: the public contact address is hello@rajeshpandey.dev (iCloud custom domain, mail records at Netlify DNS). Keep the MX, SPF and DKIM records when changing DNS.
+- Decision: the billing migration article is withdrawn. `public/_redirects` sends its address to `/blog/` with a temporary 302.
 - `public/resume.pdf` is the public one-page résumé, built from the Typst source in the private career repository.
 
 ## Current Tasks
@@ -101,7 +102,7 @@
 
 ## Important Discoveries
 
-- The portfolio already contained strong evidence: 250,000+ Medsi downloads, 5,000+ consultations, a 2024 acquisition, a WooCommerce order migration plus Stripe subscription handover, and 7+ production integrations. The main issue was prioritization, not a lack of credible material.
+- The portfolio already contained strong evidence: 250,000+ Medsi downloads, 5,000+ consultations, a 2024 acquisition, order and subscription migration work, and 7+ production integrations. The main issue was prioritization, not a lack of credible material.
 - Outcome-led hero copy, oversized case imagery, capability cards, and repeated conversion CTAs made the first redesign feel like a product or agency site. Developer identity is clearer when the page leads with the person and makes each claim resolve into role, system, decision, and result.
 - The previous blog inherited generic Bear/Astro styling and conflicted with the homepage theme.
 - Both posts had no hero image, so article listings and social metadata fell back to generic branding.
@@ -124,7 +125,6 @@
 
 ## Open Questions
 
-- Decide whether future homepage conversion should prioritize consulting engagements, full-time senior roles, or both. The current design supports consulting without hiding broader hireability.
 - After deployment, confirm whether production hosting normalizes trailing-slash variants consistently before changing Astro's permissive `trailingSlash: 'ignore'` setting.
 
 ## Working Agreements

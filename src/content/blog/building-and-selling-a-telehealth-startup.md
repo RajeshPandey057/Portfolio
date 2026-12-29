@@ -51,4 +51,4 @@ After the acquisition I stayed on as Lead Software Engineer and Architect at Hel
 
 Those lessons cost me two years of nights and weekends to learn. You can have them for free.
 
-The next high-stakes problem was moving live healthcare subscriptions between billing systems. I wrote the practical playbook in [Zero-downtime subscription migration: WooCommerce to Stripe](/blog/zero-downtime-billing-migrations/).
+The next high-stakes problem was moving live healthcare subscriptions between billing systems.

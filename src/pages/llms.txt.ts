@@ -31,13 +31,13 @@ He works across backend, frontend, mobile, DevOps, and product, with a focus on 
 
 ## Core expertise
 - Cloud & integrations: event-driven services on Cloud Functions, Pub/Sub, Cloud Run, Secret Manager, and Elasticsearch; REST APIs, webhook receivers, downstream consumers.
-- Platform & migrations: WooCommerce order/subscription migration, Stripe billing handovers, historical backfills, active-order linking.
+- Platform & migrations: order and subscription migration, billing handovers, historical backfills, real-time sync.
 - Mobile & backend product: React Native and Node.js for subscriptions, reminders, push registration, tenant branding, CI/CD, and release discipline.
 - Technical leadership: leading delivery across backend, frontend, mobile, DevOps, QA, and product.
 
 ## Pages
 - [Home / Profile](${url('/')}): Full profile with selected engineering work, experience, technical focus, side projects, writing, and contact.
-- [Blog](${url('/blog/')}): Writing on cloud architecture, backend systems, migrations, and reliable healthcare software.
+- [Blog](${url('/blog/')}): Writing on healthcare platforms, mobile apps, integrations, and small-team architecture.
 
 ## Products
 - [Enma](${url(ENMA_URL)}): Free clipboard manager for macOS that decodes tokens and timestamps, leaves API keys out of pastes, and keeps passwords covered. In development.

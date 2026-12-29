@@ -131,5 +131,3 @@ Some builds need values from the environment. I pass a single decryption key as 
 After the one-time Google Cloud setup, a deploy is a push. There is no key to rotate, no script to run from my laptop, and no doubt about what is running. For small projects and side products that is the right amount of pipeline.
 
 Pair it with a well-built image and you are done. That is the next post: a multi-stage Dockerfile for SvelteKit that runs as a non-root user.
-
-For the same discipline applied to a billing migration, read [Zero-downtime subscription migration: WooCommerce to Stripe](/blog/zero-downtime-billing-migrations/).

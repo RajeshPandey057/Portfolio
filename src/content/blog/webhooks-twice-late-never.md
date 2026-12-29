@@ -2,7 +2,7 @@
 title: 'Webhooks arrive twice, late, or never: a handler that copes'
 seoTitle: 'Idempotent webhook handler with Postgres: retries, ordering, dead letters'
 description: 'How I build webhook consumers that survive duplicates, retries and out-of-order events: one Postgres table to claim each event, a status code for each outcome, and a job that finds what never arrived.'
-pubDate: 'Jan 6 2027'
+pubDate: 'Jan 20 2027'
 heroImage: '../../assets/webhook-handler-cover.png'
 heroImageAlt: 'One webhook event claimed once, then answered with 200, 429 or 500'
 tags: ['backend', 'integrations', 'postgresql', 'reliability']
@@ -15,7 +15,7 @@ draft: true
 
 A webhook looks like the easiest integration there is. Someone sends you a POST request, you save it, you return 200.
 
-Then the same event arrives twice in the same second. An old update lands after a newer one. A bad record fails, gets sent again, and fails again, all night. I work on systems that sit between stores, payment providers and pharmacies, and most of the hard bugs I see there come down to one of these three.
+Then the same event arrives twice in the same second. An old update lands after a newer one. A bad record fails, gets sent again, and fails again, all night. Most of the hard webhook bugs I have seen come down to one of these three.
 
 This is the shape I use now. The code is a small example written for this post, not code from any employer.
 
@@ -112,13 +112,13 @@ where id = $1
 
 If two changes can share the same timestamp, use a version number instead.
 
-For the changes that matter most, such as moving a live subscription, I treat the event as a hint. It tells me something changed. I then read the current state from the source just before I commit. That costs one more API call, and it removes a whole group of bugs.
+For the changes that matter most, I treat the event as a hint. It tells me something changed. I then read the current state from the source just before I commit. That costs one more API call, and it removes a whole group of bugs.
 
 ## Look for what never came
 
 Everything so far handles events that arrive. Some do not. A webhook gets switched off in a settings page, an endpoint is down for longer than the sender keeps trying, or a deploy drops a route.
 
-No handler can catch this, because it is never called. The answer is a scheduled job that asks the source what changed in the last day and compares it with what you have. I run the same kind of check in [billing migrations](/blog/zero-downtime-billing-migrations/), and I would build it before anything clever in the handler. It also tells you whether the rest of this post is working.
+No handler can catch this, because it is never called. The answer is a scheduled job that asks the source what changed in the last day and compares it with what you have. I would build it before anything clever in the handler. It also tells you whether the rest of this post is working.
 
 ## Four tests worth writing
 
