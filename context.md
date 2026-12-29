@@ -20,6 +20,7 @@
 - `src/components/BaseHead.astro` centralizes canonical, robots, Open Graph, Twitter, font, feed, sitemap, and JSON-LD output.
 - `src/lib/seo.ts` builds Person, ProfilePage, WebSite, Blog, BlogPosting, and breadcrumb graphs.
 - `src/pages/llms.txt.ts`, `public/robots.txt`, the sitemap integration, and RSS provide crawler and feed discovery.
+- `public/count.js`, loaded from `BaseHead.astro`, sends one anonymous page view to PostHog in the EU. It uses no cookies or browser storage, makes a new random ID each time, respects Do Not Track and Global Privacy Control, and runs only on `rajeshpandey.dev`. It shares the Enma site's project and key; filter by `product` = `portfolio`. The footer tells visitors. If a Content-Security-Policy is added, allow `connect-src https://eu.i.posthog.com`.
 - `scripts/generate-assets.mjs` generates the portrait-derived brand, favicon, application icon, and default social assets.
 
 ## Decisions
