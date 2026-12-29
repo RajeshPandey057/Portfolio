@@ -14,18 +14,20 @@
 - `src/pages/blog/index.astro` is the editorial blog index.
 - `src/pages/blog/[...slug].astro` renders published content entries and selects related posts.
 - `src/layouts/BlogPost.astro` owns article metadata, responsive hero media, takeaways, table of contents, author context, and related reading.
-- `src/styles/global.css` contains the shared visual system, responsive layout, light/dark tokens, motion, focus states, and article typography.
+- `src/styles/global.css` contains the shared visual system, responsive layout, light/dark tokens, motion, focus states, article typography, and code block colours. Each selector has one base rule; narrower screens override it at the end of the file.
+- `src/components/CharacterField.astro` draws the homepage's animated character field on a canvas.
 - `src/components/Header.astro` and `src/components/Footer.astro` provide the shared site shell.
 - `src/components/BaseHead.astro` centralizes canonical, robots, Open Graph, Twitter, font, feed, sitemap, and JSON-LD output.
 - `src/lib/seo.ts` builds Person, ProfilePage, WebSite, Blog, BlogPosting, and breadcrumb graphs.
 - `src/pages/llms.txt.ts`, `public/robots.txt`, the sitemap integration, and RSS provide crawler and feed discovery.
+- `public/count.js`, loaded from `BaseHead.astro`, sends one anonymous page view to PostHog in the EU. It uses no cookies or browser storage, makes a new random ID each time, respects Do Not Track and Global Privacy Control, and runs only on `rajeshpandey.dev`. It shares the Enma site's project and key; filter by `product` = `portfolio`. The footer tells visitors. If a Content-Security-Policy is added, allow `connect-src https://eu.i.posthog.com`.
 - `scripts/generate-assets.mjs` generates the portrait-derived brand, favicon, application icon, and default social assets.
 
 ## Decisions
 
 - Decision: present the homepage as a personal engineering dossier rather than a product or consulting landing page.
   - Rationale: a polished outcome-led redesign obscured Rajesh behind product-marketing patterns. Recruiters and engineering leaders need the person, role, ownership, technical decisions, and work samples first.
-  - Implementation: personal introduction and compact portrait, sticky section index, project-led evidence, visible role and stack details, concise experience, and restrained developer-native interactions. The blog keeps its editorial reading system.
+  - Implementation: personal introduction and portrait pane, sticky section index, project-led evidence, visible role and stack details, concise experience, and restrained developer-native interactions. The blog keeps its editorial reading system.
   - Status: implemented.
 - Decision: keep the existing route structure and canonical production origin.
   - Rationale: protects existing links and search continuity during the redesign.
@@ -44,16 +46,23 @@
   - Status: current convention.
 - Decision: use optional interactions for personality without obstructing hiring information.
   - Rationale: developer portfolios benefit from memorable craft, but the primary path must remain fast, semantic, and accessible.
-  - Implementation: a keyboard-accessible command palette and a Konami-code debug mode. Both are progressively enhanced and honor reduced-motion styling.
+  - Implementation: a command palette driven by the arrow keys and Enter, and a Konami-code debug mode. Both are progressively enhanced and honor reduced-motion styling.
   - Status: implemented.
 - Decision: evolve the developer-portfolio system through orientation and motion rather than adding landing-page sections.
   - Rationale: the existing content hierarchy already communicates senior engineering evidence. The highest-value polish is helping readers keep their place and making existing interactions feel intentional.
-  - Implementation: section-aware sticky navigation with `aria-current`, a staged hero introduction, unified motion tokens, command-palette entry and exit transitions, and consistent hover, focus, and pressed feedback.
+  - Implementation: section-aware sticky navigation with `aria-current`, a short staged hero introduction, command-palette transitions, and consistent hover, focus, and pressed feedback.
   - Status: implemented.
-- Decision: give light and dark modes distinct but complementary color identities.
-  - Rationale: cobalt with cool mineral neutrals communicates clinical trust and technical precision more clearly than warm cream, cold monochrome, or wellness-adjacent forest. The warm terracotta dark theme remains the stronger low-light expression.
-  - Implementation: light mode uses cobalt accents over blue-gray surfaces; dark mode retains its existing charcoal and terracotta tokens.
-  - Status: implemented.
+- Decision: share one terminal look with the Enma product page (`~/Developer/Personal/enma-site`).
+  - Rationale: the two sites should read as one family. This one stays about a person, so name, role, proof, and contact lead, and the portrait takes the place that the product demo has on the Enma page.
+  - Implementation, dark (lead theme): `#040404` ground, white text, soft greys, green `#1fe05a` as the main accent, blue `#3d8bff` and orange `#ff8a4c` as small secondary accents. No purple.
+  - Implementation, light: the Catppuccin Latte variant of the same tokens, `#eff1f5` ground and `#3c3f58` text, with a darker blue and greys than the Enma page so small text passes WCAG AA. The visitor's system setting picks the theme.
+  - Implementation, layout: tight bold headlines, thin rules between rows instead of cards, `❯` marks, `kbd` keys, green underlines on links, and one shared label column for experience, focus, projects, writing, and about.
+  - Implementation, character field: used once, behind the portrait pane, which stays opaque. It follows the theme, pauses off screen and in hidden tabs, and stays still with reduced motion.
+  - Status: implemented on the local `terminal-theme` branch, awaiting visual approval.
+- Decision: set the interface, headings, and code in Maple Mono, and article body text in Atkinson Hyperlegible.
+  - Rationale: mono suits short, scannable text but slows long reading. Atkinson has clear letter shapes and sits well beside the mono.
+  - Alternatives: Maple Mono everywhere, as on the Enma page; rejected for long articles.
+  - Status: implemented. Manrope, Newsreader, and JetBrains Mono were removed.
 - Decision: describe Medsi as a side project built alongside full-time employment at TCS, with Rajesh's role titled Founding Engineer.
   - Rationale: this preserves the acquisition and engineering outcomes without implying overlapping full-time employment or an inaccurate co-founder title.
   - Implementation: the homepage and résumé use the Founding Engineer title; the homepage, Medsi article, and `llms.txt` use the clarified side-project chronology.
@@ -61,7 +70,7 @@
 
 ## Current Tasks
 
-- None in progress.
+- The Enma section, footer link, and command menu entry are published. The Enma site is not live, so the links go to the homepage section and it says "Coming soon". When `https://enma.rajeshpandey.dev/` is live: set `ENMA_URL` in `src/consts.ts` to it, pass it unchanged in `llms.txt.ts`, change the menu label back to "Open", and link the picture and the status line in `index.astro`.
 
 ## Completed Work
 
@@ -75,12 +84,11 @@
 - Rebuilt article pages with a visible deck, responsive hero art, key takeaways, table of contents, readable typography, author context, related reading, and internal links.
 - Added concise search titles, updated descriptions, article update dates, topic-specific cover art, descriptive alt text, and three structured-data image aspect ratios per post.
 - Removed the ignored global meta-keywords output and inaccurate global sitemap freshness fields.
-- Recalibrated light mode to a cool cobalt and mineral-white palette, while preserving the warm terracotta dark theme.
+- Restyled every route, the icons, and the default social card to the terminal look, and replaced the layered stylesheet with a single pass of rules.
+- Styled article tables and restored list markers, which the CSS reset had removed.
 - Simplified the homepage hero to two distinct actions: selected work and résumé. GitHub remains available in the global navigation.
 - Added active-section feedback to the desktop portfolio index so long-form scanning keeps a clear sense of location.
-- Refined the motion system with a restrained hero sequence, faster section reveals, tactile project and writing states, and a smoothly animated command palette.
-- Raised visible navigation and standalone action targets to a 44px minimum and increased dark-surface muted-text contrast above the WCAG AA threshold.
-- Replaced the blog blockquote's heavy side accent with a quieter editorial rule treatment.
+- Raised visible navigation and standalone action targets to a 44px minimum and keep all text above the WCAG AA contrast threshold in both themes.
 - Verified a production build, built redirect artifact, generated sitemap, canonical metadata, responsive image output, mobile overflow, heading structure, image alt text, and article table-of-contents links.
 
 ## Important Discoveries
@@ -89,12 +97,14 @@
 - Outcome-led hero copy, oversized case imagery, capability cards, and repeated conversion CTAs made the first redesign feel like a product or agency site. Developer identity is clearer when the page leads with the person and makes each claim resolve into role, system, decision, and result.
 - The previous blog inherited generic Bear/Astro styling and conflicted with the homepage theme.
 - Both posts had no hero image, so article listings and social metadata fell back to generic branding.
-- Astro's font and image pipeline requires local network access during builds in the restricted development environment.
+- All fonts are local files, so builds no longer download fonts.
+- Maple Mono has no ⌘ or ⌥ glyph. Those keys come from the system font.
+- The Enma page's Maple Mono subset lacks é and ↗, so this repository has its own wider subset, cut from Maple Mono NF CN 7.900 with `fonttools subset` (Latin, Latin Extended-A, punctuation, arrows, box drawing, ❯). A new symbol outside those ranges needs a new subset.
+- Article cover images are dark with a coral accent. They work on both themes, and their alt text names the coral colour.
 - Explicit font preloads produced unused-resource warnings in Firefox even though the same self-hosted faces were declared and applied. The preload hints were removed; Astro still emits the font-face declarations and optimized fallbacks.
 - The homepage did not need another visual concept or content section. Responsive review showed that section orientation, motion timing, and undersized text-link targets were the remaining high-value design gaps.
 - `public/_redirects` continues to be copied unchanged to `dist/_redirects`.
 - Full-time employment chronology is non-overlapping. Medsi was a side project during the TCS period and its transition overlapped the first three months of the post-acquisition HelloWellness role; Allia Health Group followed HelloWellness.
-- Before this context refresh, the repository was clean on `main`; local `HEAD` and `origin/main` were both `7b95f1b` as of 2026-09-02.
 
 ## Technical Debt
 
@@ -117,7 +127,7 @@
 - Keep canonical head metadata in `src/components/BaseHead.astro` and structured-data builders in `src/lib/seo.ts`.
 - Use shared visual tokens and components from `src/styles/global.css`; do not reintroduce unrelated page-local themes.
 - Give every published post an article-specific image, meaningful alt text, concise search title, takeaways, tags, and accurate publication/update dates.
-- Regenerate portrait-derived brand and SEO assets with `node scripts/generate-assets.mjs`; do not hand-edit generated raster assets.
+- Regenerate portrait-derived brand and SEO assets with `node scripts/generate-assets.mjs`; do not hand-edit generated raster assets. The social card needs Maple Mono installed on the machine.
 - Exclude draft blog posts from builds, listings, sitemap, RSS, and `llms.txt`.
 - Keep structured data aligned with visible claims.
 - Keep role titles, employment chronology, résumé content, article copy, and `llms.txt` synchronized when career facts change.
@@ -125,13 +135,13 @@
 ## Handoff Notes
 
 - Current objective: maintain and extend the personal developer portfolio and editorial engineering blog without diluting its developer-first character.
-- Current status: the portfolio polish and content-consistency fixes are committed and pushed to `main`. Career tenure, role titles, chronology, billing architecture, integration count, and leadership metrics now align with `public/resume.pdf`. A fresh production build passed on 2026-09-02. No production deployment has been verified from this repository session.
-- Blockers: none.
+- Current status: the terminal restyle is committed locally on `terminal-theme` and builds. Nothing from `enma-section` or `terminal-theme` has been pushed. Career claims are unchanged and align with `public/resume.pdf`.
+- Blockers: approval of the new look, and `https://enma.rajeshpandey.dev/` going live.
 - Next steps:
-  1. Deploy through the existing hosting workflow.
+  1. After approval and once the Enma site is live, merge and deploy through the existing hosting workflow.
   2. Validate live article URLs in Google Rich Results Test and Search Console URL Inspection.
   3. Submit or refresh the sitemap in Google Search Console and Bing Webmaster Tools.
   4. Monitor Core Web Vitals, search queries, generative-search visibility, and contact conversions.
   5. Publish additional evidence-rich articles in the four established topic clusters.
-- Relevant files: `src/pages/index.astro`, `src/pages/blog/index.astro`, `src/layouts/BlogPost.astro`, `src/styles/global.css`, `src/content/blog/`, `src/components/BaseHead.astro`, `src/lib/seo.ts`, `src/pages/llms.txt.ts`, `public/robots.txt`, `public/resume.pdf`.
+- Relevant files: `src/pages/index.astro`, `src/pages/blog/index.astro`, `src/layouts/BlogPost.astro`, `src/styles/global.css`, `src/components/CharacterField.astro`, `src/content/blog/`, `src/components/BaseHead.astro`, `src/lib/seo.ts`, `src/pages/llms.txt.ts`, `public/robots.txt`, `public/resume.pdf`.
 - Useful commands: `./node_modules/.bin/astro dev --background`, `bun run build`, `node scripts/generate-assets.mjs`, and `git diff --check`.

@@ -21,82 +21,98 @@ const root = resolve(__dirname, '..');
 const pub = resolve(root, 'public');
 const portraitSrc = resolve(root, 'src/assets/portrait.jpg');
 
-// ---- Brand palette ---------------------------------------------------------
-const INK = '#100d0a';
-const CREAM = '#f6f1e6';
-const ORANGE = '#e2622f';
-const MUTED = '#a9a192';
-const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
-const MONO = "'SF Mono', 'Courier New', monospace";
+// ---- Brand palette (dark theme tokens from src/styles/global.css) ----------
+const GROUND = '#040404';
+const TEXT = '#feffff';
+const SOFT = '#c3c4c4';
+const LINE = '#242525';
+const GREEN = '#1fe05a';
+const BLUE = '#3d8bff';
+const ORANGE = '#ff8a4c';
+// SVG text is drawn with installed fonts, so og.png needs Maple Mono installed
+// (https://github.com/subframe7536/maple-font). The icons use outlines and do not.
+const MONO = "'Maple Mono NF CN', 'Maple Mono NF', 'Maple Mono', monospace";
 
 // ---- Monogram (favicon + app icons) ---------------------------------------
+// "❯" and "R" outlines from Maple Mono Bold (SIL OFL 1.1), y axis pointing up.
+const PROMPT = 'M97 0 332 365 97 730H265L500 363L265 0Z';
+const LETTER =
+	'M206 414H319Q342 414 362.5 420.0Q383 426 398.5 438.5Q414 451 422.5 469.5Q431 488 431 513Q431 563 398.5 587.5Q366 612 319 612H253Q229 612 217.5 600.0Q206 588 206 565ZM206 296V56Q206 23 189.5 6.5Q173 -10 139 -10Q106 -10 90.0 6.5Q74 23 74 56V636Q74 684 97.0 707.0Q120 730 168 730H319Q368 730 412.5 716.0Q457 702 491.0 674.5Q525 647 544.5 606.5Q564 566 564 513Q564 474 553.0 441.5Q542 409 522.5 384.0Q503 359 476.0 341.0Q449 323 417 313L537 70Q558 30 545.5 10.0Q533 -10 485 -10Q461 -10 443.5 -2.0Q426 6 414 31L286 296Z';
+
 const monogram = (size, radius) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="${radius}" fill="${INK}"/>
-  <text x="128" y="138" text-anchor="middle" dominant-baseline="central"
-    font-family="${SERIF}" font-weight="700" font-size="168" fill="${ORANGE}">R</text>
+  <rect width="256" height="256" rx="${radius}" fill="${GROUND}"/>
+  <g transform="translate(33 187) scale(0.164 -0.164)">
+    <path d="${PROMPT}" fill="${GREEN}"/>
+    <path transform="translate(560 0)" d="${LETTER}" fill="${TEXT}"/>
+  </g>
 </svg>`;
 
 // Browser favicon: rounded, scalable.
 writeFileSync(resolve(pub, 'favicon.svg'), monogram(256, 56));
 
 // ---- OG card background ----------------------------------------------------
+// One still frame of the homepage character field (src/components/CharacterField.astro).
+const field = (width, height) => {
+	const marks = ' ..::-=+*#%@';
+	const cells = [];
+	for (let row = 0; row * 18 < height; row++) {
+		for (let column = 0; column * 10 < width; column++) {
+			const x = column / 13.5;
+			const y = row / 5.6;
+			const bend = Math.sin(x * 0.55) * 1.5 + Math.sin(x * 0.21) * 2.1;
+			const level =
+				(Math.sin(y * 1.25 + bend) * 0.5 + 0.5) * 0.72 +
+				(Math.sin(x * 0.8 - y * 0.6) * 0.5 + 0.5) * 0.28;
+			const mark = Math.min(Math.floor(level ** 1.7 * marks.length), marks.length - 1);
+			if (mark < 1) continue;
+			const fill =
+				level > 0.955 ? ORANGE : Math.sin(x * 0.3 + y * 0.35) > -0.2 ? GREEN : BLUE;
+			const opacity = (0.1 + 0.55 * level * level).toFixed(2);
+			cells.push(
+				`<text x="${column * 10}" y="${row * 18 + 14}" fill="${fill}" opacity="${opacity}">${marks[mark]}</text>`,
+			);
+		}
+	}
+	return `<g font-family="${MONO}" font-weight="700" font-size="14">${cells.join('')}</g>`;
+};
+
+const PORTRAIT = { size: 268, left: 838, top: 181 };
+
 const ogBg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="glow1" cx="12%" cy="8%" r="70%">
-      <stop offset="0%" stop-color="${ORANGE}" stop-opacity="0.20"/>
-      <stop offset="60%" stop-color="${ORANGE}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="92%" cy="100%" r="70%">
-      <stop offset="0%" stop-color="#785ac8" stop-opacity="0.16"/>
-      <stop offset="60%" stop-color="#785ac8" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="${CREAM}" stroke-opacity="0.04" stroke-width="1"/>
-    </pattern>
-    <filter id="ring-glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="14"/>
-    </filter>
-  </defs>
+  <defs><clipPath id="desk"><rect x="772" y="60" width="400" height="510" rx="24"/></clipPath></defs>
+  <rect width="1200" height="630" fill="${GROUND}"/>
 
-  <rect width="1200" height="630" fill="${INK}"/>
-  <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
+  <g clip-path="url(#desk)">
+    <rect x="772" y="60" width="400" height="510" fill="#111111"/>
+    <g transform="translate(772 60)">${field(400, 510)}</g>
+  </g>
+  <rect x="772" y="60" width="400" height="510" rx="24" fill="none" stroke="${LINE}"/>
+  <rect x="${PORTRAIT.left - 18}" y="${PORTRAIT.top - 18}" width="${PORTRAIT.size + 36}" height="${PORTRAIT.size + 36}" rx="26" fill="${GROUND}" stroke="#333434"/>
 
-  <!-- portrait glow + ring (portrait composited on top by sharp) -->
-  <circle cx="1000" cy="300" r="160" fill="${ORANGE}" fill-opacity="0.30" filter="url(#ring-glow)"/>
-  <circle cx="1000" cy="300" r="153" fill="none" stroke="${ORANGE}" stroke-opacity="0.55" stroke-width="2"/>
-
-  <!-- status label -->
-  <circle cx="86" cy="92" r="5" fill="#3fbf6f"/>
-  <text x="102" y="97" font-family="${MONO}" font-size="20" letter-spacing="3" fill="${ORANGE}">AVAILABLE FOR SELECT WORK</text>
-
-  <!-- name -->
-  <text x="80" y="248" font-family="${SERIF}" font-weight="600" font-size="94" fill="${CREAM}">Rajesh Pandey</text>
-
-  <!-- role -->
-  <text x="84" y="312" font-family="${MONO}" font-size="27" letter-spacing="1" fill="${ORANGE}">Lead Technical Engineer</text>
-
-  <!-- tagline -->
-  <text x="82" y="382" font-family="${SANS}" font-size="29" fill="${MUTED}">Cloud architecture, backend services, and the mobile</text>
-  <text x="82" y="424" font-family="${SANS}" font-size="29" fill="${MUTED}">apps behind healthcare platforms.</text>
-
-  <!-- footer / domain -->
-  <line x1="82" y1="520" x2="660" y2="520" stroke="${CREAM}" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="82" y="560" font-family="${MONO}" font-size="22" letter-spacing="1" fill="#8a8275">rajeshpandey.dev</text>
+  <g font-family="${MONO}">
+    <text x="60" y="140" font-size="22" fill="${GREEN}">❯ <tspan fill="${SOFT}">rajeshpandey.dev</tspan></text>
+    <g font-weight="700" font-size="92" letter-spacing="-4" fill="${TEXT}">
+      <text x="56" y="258">Rajesh</text>
+      <text x="56" y="356">Pandey</text>
+    </g>
+    <text x="60" y="422" font-size="30" fill="${GREEN}">Lead Technical Engineer</text>
+    <g font-size="21" fill="${SOFT}">
+      <text x="60" y="474">Cloud architecture, backend services, and the mobile</text>
+      <text x="60" y="506">apps behind healthcare platforms.</text>
+    </g>
+  </g>
 </svg>`;
 
 async function run() {
-	// App icons + favicon fallback (flatten onto ink so iOS/Android show no transparency).
+	// App icons + favicon fallback (flatten onto the ground colour so iOS/Android show no transparency).
 	const icon = (size, radius) =>
 		sharp(Buffer.from(monogram(size, radius))).png();
 
 	await icon(32, 56).resize(32, 32).toFile(resolve(pub, 'favicon-32.png'));
-	await icon(180, 40).resize(180, 180).flatten({ background: INK }).toFile(resolve(pub, 'apple-touch-icon.png'));
-	await icon(192, 44).resize(192, 192).flatten({ background: INK }).toFile(resolve(pub, 'icon-192.png'));
+	await icon(180, 40).resize(180, 180).flatten({ background: GROUND }).toFile(resolve(pub, 'apple-touch-icon.png'));
+	await icon(192, 44).resize(192, 192).flatten({ background: GROUND }).toFile(resolve(pub, 'icon-192.png'));
 	// Maskable: extra safe-zone padding so platform masks don't clip the glyph.
-	await icon(512, 96).resize(512, 512).flatten({ background: INK }).toFile(resolve(pub, 'icon-512.png'));
+	await icon(512, 96).resize(512, 512).flatten({ background: GROUND }).toFile(resolve(pub, 'icon-512.png'));
 
 	// Square portrait for schema.org / fallback social use (color, optimized).
 	await sharp(portraitSrc)
@@ -113,22 +129,20 @@ async function run() {
 		.jpeg({ quality: 84, mozjpeg: true })
 		.toFile(resolve(root, 'src/assets/portrait-square.jpg'));
 
-	// Circular grayscale portrait to match the site's portrait treatment.
-	const circleMask = Buffer.from(
-		'<svg width="300" height="300"><circle cx="150" cy="150" r="150" fill="#fff"/></svg>',
+	// Rounded portrait for the card, framed as it is on the homepage.
+	const { size, left, top } = PORTRAIT;
+	const mask = Buffer.from(
+		`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="14" fill="#fff"/></svg>`,
 	);
-	const portraitCircle = await sharp(portraitSrc)
+	const portrait = await sharp(portraitSrc)
 		.rotate()
-		.resize(300, 300, { fit: 'cover', position: 'centre' })
-		.grayscale()
-		.modulate({ brightness: 1.04 })
-		.composite([{ input: circleMask, blend: 'dest-in' }])
+		.resize(size, size, { fit: 'cover', position: 'centre' })
+		.composite([{ input: mask, blend: 'dest-in' }])
 		.png()
 		.toBuffer();
 
-	// Compose the OG card: background SVG + portrait at the ring center (975,300).
 	await sharp(Buffer.from(ogBg))
-		.composite([{ input: portraitCircle, left: 1000 - 150, top: 300 - 150 }])
+		.composite([{ input: portrait, left, top }])
 		.png()
 		.toFile(resolve(pub, 'og.png'));
 

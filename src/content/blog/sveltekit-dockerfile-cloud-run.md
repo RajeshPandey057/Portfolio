@@ -2,7 +2,7 @@
 title: 'A production Dockerfile for SvelteKit'
 seoTitle: 'SvelteKit Dockerfile: multi-stage build, non-root user, Cloud Run ready'
 description: 'A multi-stage Dockerfile for SvelteKit with adapter-node: separate dependency and build stages, a non-root runtime user, and the environment settings Cloud Run expects.'
-pubDate: 'Nov 4 2026'
+pubDate: 'Feb 24 2027'
 heroImage: '../../assets/dockerfile-cover.png'
 heroImageAlt: 'Stacked build stages producing a small runtime image'
 tags: ['docker', 'sveltekit', 'devops', 'cloud-run']

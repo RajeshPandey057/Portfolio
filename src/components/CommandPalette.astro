@@ -1,3 +1,7 @@
+---
+import { ENMA_URL } from '../consts';
+---
+
 <dialog class="command-dialog" id="command-menu" aria-labelledby="command-title">
 	<form method="dialog" class="command-shell">
 		<div class="command-search">
@@ -13,16 +17,19 @@
 		/>
 		<nav class="command-list" aria-label="Quick navigation" data-command-list>
 			<a href="/#work" data-command-item data-keywords="work projects case studies">
-				<span><small>Navigate</small>Selected work</span><kbd>W</kbd>
+				<span><small>Navigate</small>Selected work</span>
 			</a>
 			<a href="/#experience" data-command-item data-keywords="experience career jobs resume">
-				<span><small>Navigate</small>Experience</span><kbd>E</kbd>
+				<span><small>Navigate</small>Experience</span>
 			</a>
 			<a href="/blog/" data-command-item data-keywords="blog writing articles notes">
-				<span><small>Navigate</small>Writing</span><kbd>N</kbd>
+				<span><small>Navigate</small>Writing</span>
+			</a>
+			<a href={ENMA_URL} data-command-item data-keywords="enma clipboard manager mac app">
+				<span><small>Navigate</small>Enma</span>
 			</a>
 			<a href="/resume.pdf" target="_blank" rel="noopener" data-command-item data-keywords="cv resume pdf">
-				<span><small>Open</small>Résumé</span><kbd>R</kbd>
+				<span><small>Open</small>Résumé</span>
 			</a>
 			<a
 				href="https://github.com/RajeshPandey057"
@@ -31,21 +38,25 @@
 				data-command-item
 				data-keywords="github code source repositories"
 			>
-				<span><small>Open</small>GitHub</span><kbd>G</kbd>
+				<span><small>Open</small>GitHub</span>
 			</a>
 			<a
 				href="mailto:hello@rajeshpandey.dev?subject=Engineering%20enquiry"
 				data-command-item
 				data-keywords="email contact hire role consulting"
 			>
-				<span><small>Contact</small>Email Rajesh</span><kbd>M</kbd>
+				<span><small>Contact</small>Email Rajesh</span>
 			</a>
 			<button type="button" data-command-item data-command-surprise data-keywords="random surprise">
-				<span><small>Try</small>Surprise me</span><kbd>?</kbd>
+				<span><small>Try</small>Surprise me</span>
 			</button>
 		</nav>
 		<p class="command-empty" data-command-empty hidden>No matching command.</p>
-		<p class="command-hint">Hint: a classic cheat code works here.</p>
+		<p class="command-hint">
+			<span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
+			<span><kbd>↵</kbd> open</span>
+			<span>Hint: a classic cheat code works here.</span>
+		</p>
 	</form>
 </dialog>
 <div class="debug-toast" role="status" aria-live="polite" data-debug-toast></div>
@@ -63,8 +74,24 @@
 		'/#projects',
 	];
 
+	const filterItems = () => {
+		const query = input?.value.toLowerCase().trim() ?? '';
+		let visible = 0;
+		items.forEach((item) => {
+			const haystack = `${item.textContent} ${item.dataset.keywords ?? ''}`.toLowerCase();
+			const matches = haystack.includes(query);
+			item.hidden = !matches;
+			if (matches) visible += 1;
+		});
+		if (empty) empty.hidden = visible !== 0;
+	};
+
 	const openCommand = () => {
-		if (!dialog?.open) dialog?.showModal();
+		if (!dialog?.open) {
+			if (input) input.value = '';
+			filterItems();
+			dialog?.showModal();
+		}
 		input?.focus();
 	};
 
@@ -79,16 +106,25 @@
 		}
 	});
 
-	input?.addEventListener('input', () => {
-		const query = input.value.toLowerCase().trim();
-		let visible = 0;
-		items.forEach((item) => {
-			const haystack = `${item.textContent} ${item.dataset.keywords ?? ''}`.toLowerCase();
-			const matches = haystack.includes(query);
-			item.hidden = !matches;
-			if (matches) visible += 1;
-		});
-		if (empty) empty.hidden = visible !== 0;
+	input?.addEventListener('input', filterItems);
+
+	dialog?.addEventListener('keydown', (event) => {
+		const visible = items.filter((item) => !item.hidden);
+		const current = visible.indexOf(document.activeElement as HTMLElement);
+
+		if (event.key === 'ArrowDown') {
+			event.preventDefault();
+			visible[(current + 1) % visible.length]?.focus();
+		} else if (event.key === 'ArrowUp') {
+			event.preventDefault();
+			// Up from the first item returns to the search field; up from the field wraps to the end.
+			if (current === 0) input?.focus();
+			else visible.at(current === -1 ? -1 : current - 1)?.focus();
+		} else if (event.key === 'Enter' && event.target === input) {
+			// Without this, Enter submits the form and only closes the menu.
+			event.preventDefault();
+			if (!event.isComposing) visible[0]?.click();
+		}
 	});
 
 	document.querySelector<HTMLElement>('[data-command-surprise]')?.addEventListener('click', () => {
@@ -113,7 +149,7 @@
 
 	console.info(
 		'%cYou found the console.%c Try ↑ ↑ ↓ ↓ ← → ← → B A',
-		'color:#ed7952;font-weight:700;font-size:14px',
+		'color:#16a34a;font-weight:700;font-size:14px',
 		'color:inherit',
 	);
 </script>

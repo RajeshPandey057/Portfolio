@@ -2,7 +2,7 @@
 title: 'Deploy SvelteKit to Cloud Run with GitHub Actions and no stored keys'
 seoTitle: 'SvelteKit CI/CD to Google Cloud Run with GitHub Actions and Workload Identity Federation'
 description: 'A push-to-deploy pipeline for SvelteKit: GitHub Actions builds a container, pushes it to Artifact Registry and deploys to Cloud Run, authenticating with Workload Identity Federation instead of a service account key.'
-pubDate: 'Oct 28 2026'
+pubDate: 'Jan 27 2027'
 heroImage: '../../assets/cloud-run-pipeline-cover.png'
 heroImageAlt: 'A push from GitHub flowing through build and registry to Cloud Run'
 tags: ['devops', 'ci-cd', 'sveltekit', 'google-cloud']

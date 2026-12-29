@@ -4,7 +4,7 @@
 
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { AUTHOR, ORG, SITE_TITLE } from '../consts';
+import { AUTHOR, ENMA_URL, ORG, SITE_TITLE } from '../consts';
 
 export const GET: APIRoute = async (context) => {
 	const site = context.site ?? new URL('https://rajeshpandey.dev');
@@ -38,6 +38,9 @@ He works across backend, frontend, mobile, DevOps, and product, with a focus on 
 ## Pages
 - [Home / Profile](${url('/')}): Full profile with selected engineering work, experience, technical focus, side projects, writing, and contact.
 - [Blog](${url('/blog/')}): Writing on cloud architecture, backend systems, migrations, and reliable healthcare software.
+
+## Products
+- [Enma](${url(ENMA_URL)}): Free clipboard manager for macOS that decodes tokens and timestamps, leaves API keys out of pastes, and keeps passwords covered. In development.
 
 ## Blog posts
 ${postLines}
