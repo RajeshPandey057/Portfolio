@@ -58,7 +58,7 @@
   - Implementation, light: the Catppuccin Latte variant of the same tokens, `#eff1f5` ground and `#3c3f58` text, with a darker blue and greys than the Enma page so small text passes WCAG AA. The visitor's system setting picks the theme.
   - Implementation, layout: tight bold headlines, thin rules between rows instead of cards, `❯` marks, `kbd` keys, green underlines on links, and one shared label column for experience, focus, projects, writing, and about.
   - Implementation, character field: used once, behind the portrait pane, which stays opaque. It follows the theme, pauses off screen and in hidden tabs, and stays still with reduced motion.
-  - Status: implemented on the local `terminal-theme` branch, awaiting visual approval.
+  - Status: implemented and live.
 - Decision: set the interface, headings, and code in Maple Mono, and article body text in Atkinson Hyperlegible.
   - Rationale: mono suits short, scannable text but slows long reading. Atkinson has clear letter shapes and sits well beside the mono.
   - Alternatives: Maple Mono everywhere, as on the Enma page; rejected for long articles.
@@ -130,6 +130,8 @@
 ## Working Agreements
 
 - Use Bun for package scripts and builds.
+- Commit with the GitHub noreply address, set in this repository's own Git config. Check `git config user.email` in a new clone.
+- History was rewritten on 2026-12-29. Clones from before that date must be replaced, not merged or pushed.
 - Start development servers with `astro dev --background`.
 - Preserve existing public route slugs unless a redirect plan is approved.
 - Keep canonical head metadata in `src/components/BaseHead.astro` and structured-data builders in `src/lib/seo.ts`.
@@ -144,9 +146,9 @@
 
 - Current objective: maintain and extend the personal developer portfolio and editorial engineering blog without diluting its developer-first character.
 - Current status: the terminal look, the Enma section, page view counting and the Brello entry are live. `main` publishes through Netlify in under a minute. Career claims align with `public/resume.pdf`.
-- Blockers: approval of the new look, and `https://enma.rajeshpandey.dev/` going live.
+- Blockers: `https://enma.rajeshpandey.dev/` going live.
 - Next steps:
-  1. After approval and once the Enma site is live, merge and deploy through the existing hosting workflow.
+  1. Once the Enma site is live, make the link changes listed under Current Tasks and push `main`.
   2. Validate live article URLs in Google Rich Results Test and Search Console URL Inspection.
   3. Submit or refresh the sitemap in Google Search Console and Bing Webmaster Tools.
   4. Monitor Core Web Vitals, search queries, generative-search visibility, and contact conversions.
