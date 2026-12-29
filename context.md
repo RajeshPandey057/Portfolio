@@ -70,8 +70,7 @@
 
 ## Current Tasks
 
-- The terminal restyle is on the local `terminal-theme` branch, which is based on `enma-section`. Review the look before merging.
-- `enma-section` adds the Enma section, footer link, and command menu entry. They link to `https://enma.rajeshpandey.dev/` (`ENMA_URL` in `src/consts.ts`), so merge either branch only after that site is live.
+- The Enma section, footer link, and command menu entry are published. The Enma site is not live, so the links go to the homepage section and it says "Coming soon". When `https://enma.rajeshpandey.dev/` is live: set `ENMA_URL` in `src/consts.ts` to it, pass it unchanged in `llms.txt.ts`, change the menu label back to "Open", and link the picture and the status line in `index.astro`.
 
 ## Completed Work
 

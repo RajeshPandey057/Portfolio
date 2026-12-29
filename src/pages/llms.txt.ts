@@ -40,7 +40,7 @@ He works across backend, frontend, mobile, DevOps, and product, with a focus on 
 - [Blog](${url('/blog/')}): Writing on cloud architecture, backend systems, migrations, and reliable healthcare software.
 
 ## Products
-- [Enma](${ENMA_URL}): Free clipboard manager for macOS that decodes tokens and timestamps, leaves API keys out of pastes, and keeps passwords covered. In development.
+- [Enma](${url(ENMA_URL)}): Free clipboard manager for macOS that decodes tokens and timestamps, leaves API keys out of pastes, and keeps passwords covered. In development.
 
 ## Blog posts
 ${postLines}
