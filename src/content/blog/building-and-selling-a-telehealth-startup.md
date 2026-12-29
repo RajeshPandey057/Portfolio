@@ -25,7 +25,7 @@ We stopped treating error budgets as an abstraction. Every flow that touched a p
 
 ## The stack matters less than the seams
 
-Medsi ran on a boring stack: Node.js, a relational database, and a React Native app. What consumed 80% of my engineering time was none of those things. It was the seams: payment gateway webhooks arriving out of order, SMS delivery callbacks that never came, and video-consultation sessions that dropped and needed graceful rejoin.
+Medsi ran on a boring stack: Node.js, a relational database, and a Flutter app. What consumed 80% of my engineering time was none of those things. It was the seams: payment gateway webhooks arriving out of order, SMS delivery callbacks that never came, and video-consultation sessions that dropped and needed graceful rejoin.
 
 Third-party integrations are where healthcare products actually break. If I could give one piece of advice to anyone building in this space: design your integration boundaries as if the other side is actively trying to confuse you, because functionally, it is.
 
