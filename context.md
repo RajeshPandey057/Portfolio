@@ -68,6 +68,11 @@
   - Implementation: the homepage and résumé use the Founding Engineer title; the homepage, Medsi article, and `llms.txt` use the clarified side-project chronology.
   - Status: implemented.
 
+- Decision: greet visitors as "Raj" and keep "Rajesh Pandey" in the kicker, page titles, structured data, résumé, and author box.
+  - Rationale: Raj is the name used day to day; the full name is what people search for.
+- Decision: show Brello first in selected work, and use its public App Store ratings in the highlights in place of Medsi consultations.
+  - Rationale: it is the most recent large project, and anyone can check the number. Checked 2026-12-29: 5,621 US ratings at 4.6 stars, Google Play 4.6. Use only public store figures; internal analytics and migrated account counts need Allia's permission. Say "led the team that built it", because others wrote a large part of the code.
+
 ## Current Tasks
 
 - The Enma section, footer link, and command menu entry are published. The Enma site is not live, so the links go to the homepage section and it says "Coming soon". When `https://enma.rajeshpandey.dev/` is live: set `ENMA_URL` in `src/consts.ts` to it, pass it unchanged in `llms.txt.ts`, change the menu label back to "Open", and link the picture and the status line in `index.astro`.

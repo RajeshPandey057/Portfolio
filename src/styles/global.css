@@ -795,6 +795,7 @@ kbd {
 }
 
 .work-copy > p,
+.work-summary,
 .systems-copy p {
   margin-top: 0.75rem;
   color: var(--soft);

@@ -39,7 +39,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 			<section class="shell portfolio-hero">
 				<div class="portfolio-intro" data-reveal data-reveal-sequence>
 					<p class="hero-kicker">Rajesh Pandey <span>Lead Technical Engineer</span></p>
-					<h1>Hi, I’m Rajesh.</h1>
+					<h1>Hi, I’m Raj.</h1>
 					<p class="hero-deck">
 						Lead engineer across cloud, backend, and mobile. I built a telehealth startup as a
 						side project, acquired after 250K+ downloads.
@@ -54,7 +54,7 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 
 				<div class="profile-desk" data-reveal>
 					<CharacterField />
-					<aside class="profile-note" aria-label="About Rajesh">
+					<aside class="profile-note" aria-label="About Raj">
 						<div class="profile-photo">
 							<Image
 								src={portrait}
@@ -80,8 +80,8 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 
 			<section class="shell proof-strip" aria-label="Career highlights" data-reveal>
 				<p><strong>5+</strong> years shipping</p>
+				<p><strong>5,600+</strong> Brello ratings, 4.6 stars</p>
 				<p><strong>250K+</strong> Medsi downloads</p>
-				<p><strong>5,000+</strong> consultations</p>
 				<p><strong>7+</strong> systems integrated</p>
 			</section>
 
@@ -111,6 +111,31 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 						</header>
 
 						<div class="work-list">
+							<article class="work-entry work-entry-brello" data-reveal>
+								<div class="work-heading">
+									<p>Brello</p>
+									<span>Lead engineer and architect</span>
+								</div>
+								<h3>Took a health app from first commit to 5,600+ App Store ratings</h3>
+								<p class="work-summary">
+									Designed the architecture of Brello’s app and backend, wrote the first version,
+									and led the team that built it.
+								</p>
+								<dl class="work-facts">
+									<div>
+										<dt>Built with</dt>
+										<dd>React Native, Expo, Hono, PostgreSQL, Cloud Run</dd>
+									</div>
+									<div>
+										<dt>Result</dt>
+										<dd>4.6 stars on the App Store and Google Play, December 2026</dd>
+									</div>
+								</dl>
+								<a class="text-link" href="https://apps.apple.com/us/app/brello/id6747013845" target="_blank" rel="noopener">
+									See it on the App Store <span aria-hidden="true">↗</span>
+								</a>
+							</article>
+
 							<article class="work-entry work-entry-featured" data-reveal>
 								<a
 									class="work-image"
