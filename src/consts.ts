@@ -9,9 +9,9 @@ export const SITE_DESCRIPTION =
 // Canonical production origin. Keep in sync with `site` in astro.config.mjs.
 export const SITE_URL = 'https://rajeshpandey.dev';
 
-// Where Enma links go (footer, command menu, llms.txt). The homepage section until
-// https://enma.rajeshpandey.dev/ is live.
-export const ENMA_URL = '/#enma';
+// Where Enma links go (homepage section, footer, command menu, llms.txt).
+export const ENMA_URL = 'https://enma.rajeshpandey.dev/';
+export const ENMA_SOURCE_URL = 'https://github.com/RajeshPandey057/enma';
 
 // BCP-47 page language and Open Graph locale.
 export const SITE_LANG = 'en';

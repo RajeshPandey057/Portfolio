@@ -761,7 +761,8 @@ kbd {
   transition: border-color var(--fast) ease;
 }
 
-.work-image:hover {
+.work-image:hover,
+.enma-shot:hover {
   border-color: var(--green);
 }
 
@@ -933,6 +934,12 @@ kbd {
 .enma-status {
   color: var(--green);
   font-size: 0.9375rem;
+}
+
+.enma-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
 }
 
 .project {

@@ -77,9 +77,12 @@
 - Decision: the billing migration article is withdrawn. `public/_redirects` sends its address to `/blog/` with a temporary 302.
 - `public/resume.pdf` is the public one-page résumé, built from the Typst source in the private career repository.
 
+- Decision: present Enma as released. Version 0.1.0 came out on 2026-12-30: free, GPL-3.0, signed and notarized by Apple, macOS 14 or later on Apple silicon, about 4 MB.
+  - Implementation: `ENMA_URL` and `ENMA_SOURCE_URL` in `src/consts.ts` feed the homepage section, footer, command menu, and `llms.txt`. The iPhone app is only planned, so give no price or date.
+
 ## Current Tasks
 
-- The Enma section, footer link, and command menu entry are published. The Enma site is not live, so the links go to the homepage section and it says "Coming soon". When `https://enma.rajeshpandey.dev/` is live: set `ENMA_URL` in `src/consts.ts` to it, pass it unchanged in `llms.txt.ts`, change the menu label back to "Open", and link the picture and the status line in `index.astro`.
+- The private résumé source (`Rajesh-Pandey-Public-Resume.typ`) still says Enma is "In development". `public/resume.pdf` says "Free and open source". Make the same change in the source before the next résumé build.
 
 ## Completed Work
 
@@ -145,10 +148,10 @@
 ## Handoff Notes
 
 - Current objective: maintain and extend the personal developer portfolio and editorial engineering blog without diluting its developer-first character.
-- Current status: the terminal look, the Enma section, page view counting and the Brello entry are live. `main` publishes through Netlify in under a minute. Career claims align with `public/resume.pdf`.
-- Blockers: `https://enma.rajeshpandey.dev/` going live.
+- Current status: the terminal look, the Enma section with its release links, page view counting and the Brello entry are live. `main` publishes through Netlify in under a minute. Career claims align with `public/resume.pdf`.
+- Blockers: none.
 - Next steps:
-  1. Once the Enma site is live, make the link changes listed under Current Tasks and push `main`.
+  1. Update the Enma line in the private résumé source, as listed under Current Tasks.
   2. Validate live article URLs in Google Rich Results Test and Search Console URL Inspection.
   3. Submit or refresh the sitemap in Google Search Console and Bing Webmaster Tools.
   4. Monitor Core Web Vitals, search queries, generative-search visibility, and contact conversions.

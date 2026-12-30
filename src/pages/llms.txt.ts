@@ -4,7 +4,7 @@
 
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { AUTHOR, ENMA_URL, ORG, SITE_TITLE } from '../consts';
+import { AUTHOR, ENMA_SOURCE_URL, ENMA_URL, ORG, SITE_TITLE } from '../consts';
 
 export const GET: APIRoute = async (context) => {
 	const site = context.site ?? new URL('https://rajeshpandey.dev');
@@ -40,7 +40,7 @@ He works across backend, frontend, mobile, DevOps, and product, with a focus on 
 - [Blog](${url('/blog/')}): Writing on healthcare platforms, mobile apps, integrations, and small-team architecture.
 
 ## Products
-- [Enma](${url(ENMA_URL)}): Free clipboard manager for macOS that decodes tokens and timestamps, leaves API keys out of pastes, and keeps passwords covered. In development.
+- [Enma](${ENMA_URL}): Free clipboard manager for macOS that decodes tokens and timestamps, leaves API keys out of pastes, and keeps passwords covered. Open source under GPL-3.0, for macOS 14 or later on Apple silicon. Install with \`brew install rajeshpandey057/tap/enma\`. [Source code](${ENMA_SOURCE_URL}).
 
 ## Blog posts
 ${postLines}

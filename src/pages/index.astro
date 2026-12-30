@@ -9,7 +9,7 @@ import CharacterField from '../components/CharacterField.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE, SOCIAL } from '../consts';
+import { ENMA_SOURCE_URL, ENMA_URL, SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE, SOCIAL } from '../consts';
 import { homePageGraph } from '../lib/seo';
 
 const homeTitle = `${SITE_TITLE} | ${SITE_TAGLINE} for healthcare platforms`;
@@ -327,10 +327,17 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 
 					<section id="enma" class="portfolio-section enma-section">
 						<header class="portfolio-section-header" data-reveal>
-							<h2>Now building: Enma</h2>
+							<h2>Out now: Enma</h2>
 							<p>A free clipboard manager for the Mac that shows you what you copied before you paste it.</p>
 						</header>
-						<div class="enma-shot" data-reveal>
+						<a
+							class="enma-shot"
+							href={ENMA_URL}
+							target="_blank"
+							rel="noopener"
+							aria-label="Open the Enma website"
+							data-reveal
+						>
 							<Image
 								src={enmaImage}
 								alt="Enma with a copied token open, showing its payload, expiry, subject and scope"
@@ -338,18 +345,26 @@ const readingMinutes = (body: string) => Math.max(1, Math.ceil(body.trim().split
 								widths={[520, 800, 1030, 1600]}
 								sizes="(max-width: 760px) 150vw, 55rem"
 							/>
-						</div>
+						</a>
 						<div class="enma-notes" data-reveal>
 							<p>
 								It decodes tokens and timestamps, leaves API keys out of what you paste, and
 								keeps passwords covered until Touch ID says it is you.
 							</p>
 							<p>
-								Written in Swift with no dependencies. The whole app is about 3 MB, and the
+								Written in Swift with no dependencies. The whole app is about 4 MB, and the
 								list opens in under 30 milliseconds.
 							</p>
 						</div>
-						<p class="enma-status">Coming soon for macOS 14 or later, on Apple silicon.</p>
+						<p class="enma-status">Free and open source, for macOS 14 or later, Apple silicon.</p>
+						<div class="enma-links">
+							<a class="text-link" href={ENMA_URL} target="_blank" rel="noopener">
+								Get Enma <span aria-hidden="true">↗</span>
+							</a>
+							<a class="text-link" href={ENMA_SOURCE_URL} target="_blank" rel="noopener">
+								See the code <span aria-hidden="true">↗</span>
+							</a>
+						</div>
 					</section>
 
 					<section id="projects" class="portfolio-section">
